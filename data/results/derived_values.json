@@ -1,0 +1,76 @@
+{
+ "schema": "derived-values/1",
+ "orbits": {
+  "BorrOrtho6b": {
+   "N": 6,
+   "k": 2,
+   "trace_limit": 36,
+   "trace_lower": "114.053760",
+   "trace_upper": "119.711147",
+   "excess_lower": "78.053760",
+   "multiplier_modulus_lower": "3.168",
+   "track_separation_lower": "0.190899",
+   "distance_to_confocal_lower": "0.0954"
+  },
+  "BorrOrtho12_zero": {
+   "N": 12,
+   "k": 4,
+   "trace_limit": 72,
+   "trace_lower": "436.260676",
+   "trace_upper": "438.467173",
+   "excess_lower": "364.260676",
+   "multiplier_modulus_lower": "6.059",
+   "track_separation_lower": "0.600625",
+   "distance_to_confocal_lower": "0.3003"
+  },
+  "BorrOrtho15_phi_zero": {
+   "N": 15,
+   "k": 5,
+   "trace_limit": 90,
+   "trace_lower": "892.898828",
+   "trace_upper": "902.464255",
+   "excess_lower": "802.898828",
+   "multiplier_modulus_lower": "9.921",
+   "track_separation_lower": "0.822667",
+   "distance_to_confocal_lower": "0.4113"
+  },
+  "BorrOrtho18_phi_zero": {
+   "N": 18,
+   "k": 6,
+   "trace_limit": 108,
+   "trace_lower": "1989.306290",
+   "trace_upper": "1990.763767",
+   "excess_lower": "1881.306290",
+   "multiplier_modulus_lower": "18.419",
+   "track_separation_lower": "0.957448",
+   "distance_to_confocal_lower": "0.4787"
+  }
+ },
+ "ring": {
+  "zeta3": "1.2020569032",
+  "stability_edge": "25.6491",
+  "maxwell_constant": "0.43503658",
+  "inverse_constant": "2.29866"
+ },
+ "sobolev_constant": "2.0712",
+ "one_point_example": {
+  "E1": {
+   "p": "1",
+   "e": "0",
+   "at_0": "1",
+   "at_pi": "1"
+  },
+  "E2": {
+   "p": "1.2",
+   "e": "0.2",
+   "at_0": "1",
+   "at_pi": "3/2"
+  },
+  "E3": {
+   "p": "1.5",
+   "e": "0.5",
+   "at_0": "1",
+   "at_pi": "3"
+  }
+ }
+}

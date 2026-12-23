@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, data or the accompanying paper, please cite them as below."
+type: software
+title: "Unlinked Confocal Kepler Ellipses and the Instability of Borromean Gravitational Orbits"
+version: 1.0.0
+date-released: 2026-12-23
+doi: "10.5281/zenodo.25552278"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25552278"
+    description: "Version DOI (1.0.0)"
+  - type: doi
+    value: "10.5281/zenodo.25552277"
+    description: "Concept DOI (all versions)"
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/confocal-kepler-unlink-and-borromean-instability"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    email: "kevencrick@icloud.com"
+    affiliation: "Independent Researcher"
+references:
+  - type: software
+    title: "The Mathematics of Linked Gravitational Orbits: Computer-Assisted Existence, Spectral Stability, Continuum Borromean Limits, and Formal Mass-Simplex Laws"
+    version: 1.0.0
+    year: 2026
+    doi: "10.5281/zenodo.25540154"
+    authors:
+      - family-names: Crick
+        given-names: Keven
+        orcid: "https://orcid.org/0009-0005-1705-5205"
+keywords:
+  - Kepler ellipse
+  - Borromean rings
+  - link homotopy
+  - n-body problem
+  - Floquet multipliers
+  - computer-assisted proof
+  - Lean 4

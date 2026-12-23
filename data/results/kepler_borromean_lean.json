@@ -1,0 +1,69 @@
+{
+ "audit_axioms_ok": true,
+ "audit_digest": "d4fe0526bc0701379ba6955af003517cf70c2c7a5b6133ebe1b8ad5c2691970f",
+ "audit_sha256": "2058e56a6b80ddd09faa6dff9d6f45e6830ea8c1e7ec3619c061c07bad149337",
+ "axiom_summary": {
+  "Classical.choice, Quot.sound, propext": 28,
+  "none": 2,
+  "propext": 2
+ },
+ "build_error_lines": [],
+ "build_warning_lines": [],
+ "complete": true,
+ "errors_count": 0,
+ "exits": [
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "inner_file_count": 9,
+ "isa": "x86_64",
+ "lake_build_audit_ok": true,
+ "lake_build_lib_ok": true,
+ "lean_sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+ "lean_version": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+ "leanchecker_fresh_audit_ok": true,
+ "leanchecker_fresh_lib_ok": true,
+ "mode": "kepler_borromean_lean",
+ "negative_controls": {
+  "nc09_order_reversed": true,
+  "nc10_linked_pair_called_unlinked": true,
+  "nc11_wrong_point_on_centred_ellipse": true,
+  "nc12_dispersion_without_central_tide": true,
+  "nc13_ring_factor_26": true,
+  "nc1_reject_sorry": true,
+  "nc2_nested_comment_then_axiom": true,
+  "nc3_reject_native_decide_and_partial": true,
+  "nc4_strip_nested_comments_and_strings": true,
+  "nc5_reject_sorryAx": true,
+  "nc6_reject_trustCompiler_and_duplicate": true,
+  "nc7_reject_mutated_inner_pin": true,
+  "nc8_reject_traversal_and_extra_member": true
+ },
+ "negative_controls_ok": true,
+ "negative_controls_passed": 13,
+ "scope": "pure_init_lean_4_37_0_separate_wfail_build_audit_dual_leanchecker_fresh",
+ "status": "COMPLETE",
+ "step_timings_s": {
+  "audit_axioms": 0.571,
+  "lake_build_audit": 0.551,
+  "lake_build_lib": 1.912,
+  "leanchecker_fresh_audit": 57.312,
+  "leanchecker_fresh_lib": 58.733
+ },
+ "theorem_count": 32,
+ "verdict": "PASS",
+ "warnings_count": 0,
+ "zero_pycache_verified": true,
+ "source_sha256": {
+  "Audit.lean": "471a8fd0dbf324bbc256df4b34c5e886f9e6fbcc3d70003377388631abbc5222",
+  "KeplerBorromeanCert/Confocal.lean": "762497c19d8e70fb86a426d18508351dc3fa4ee9615dd5364e15f447e92e6d41",
+  "KeplerBorromeanCert/Stability.lean": "089308f6fdd4deb93c3f005f8039172965914c923f4738b42e5c9b5039041a0c",
+  "KeplerBorromeanCert.lean": "ecae96f94eb6b1a1ef349c51f7089f46b67a1a4465529214d7ae3026ccd16665",
+  "lake-manifest.json": "d031801739184237aff3c0b2b8b8c6e3556bb9be364f36694465d3f2e531e23f",
+  "lakefile.lean": "778cb43c8d99c8ce96326b0dc5845327d9bf306407104958f909ed1fe2e02e4c",
+  "lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e"
+ }
+}

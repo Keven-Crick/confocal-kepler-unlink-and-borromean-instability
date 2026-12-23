@@ -1,0 +1,492 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in,headheight=14pt,headsep=10pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[
+  hidelinks,
+  pdftitle={Unlinked Confocal Kepler Ellipses and the Instability of Borromean Gravitational Orbits},
+  pdfauthor={Keven Crick},
+  pdfsubject={Geometric topology, celestial mechanics, computer-assisted proof},
+  pdfkeywords={Kepler ellipse, Borromean rings, link homotopy, n-body problem, Floquet multipliers, computer-assisted proof, Lean 4}
+]{hyperref}
+\emergencystretch=3em
+\setlength{\parskip}{0pt}
+\raggedbottom
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 1.5pt minus 1pt}{4pt plus 0.5pt}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{Unlinked Confocal Kepler Ellipses}}
+\fancyhead[R]{\footnotesize v1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\providecommand{\doi}[1]{}
+\renewcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\thm}[1]{\mbox{\texttt{\detokenize{#1}}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\beta}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Unlinked Confocal Kepler Ellipses and the Instability\\[2pt] of Borromean Gravitational Orbits\par}
+\vspace{10pt}
+{\large Keven Crick\par}
+\vspace{3pt}
+{\small Independent Researcher \quad\textperiodcentered\quad \href{mailto:kevencrick@icloud.com}{kevencrick@icloud.com} \quad\textperiodcentered\quad ORCID \href{https://orcid.org/0009-0005-1705-5205}{0009-0005-1705-5205}\par}
+\vspace{3pt}
+{\small Version 1.0.0 \quad\textperiodcentered\quad December 23, 2026 \quad\textperiodcentered\quad License Apache-2.0\par}
+\vspace{2pt}
+{\small DOI \code{10.5281/zenodo.25552278} \quad\textperiodcentered\quad Concept DOI \code{10.5281/zenodo.25552277}\par}
+\end{center}
+\vspace{4pt}
+
+\begin{abstract}
+\noindent
+We prove that finitely many pairwise disjoint Kepler ellipses in $\R^3$ with one common focus and pairwise linking number zero always form an unlink. In particular, such ellipses never form the Borromean rings, whatever their sizes, eccentricities and orientations. The reason is a focal identity: on any line through the focus, the reciprocal distances to the two points of an ellipse add up to $2/p$, where $p$ is the semi-latus rectum. The eccentricity cancels, and ``lying inside'' becomes the strict order of the numbers $p$. Ellipses with a common centre behave differently and do form Borromean rings. With Milnor's triple linking number we deduce that if three curves with pairwise linking number zero and nonzero triple number are each within $\delta$ of a confocal Kepler ellipse, then two of them come within $2\delta$ of each other. The second result is computer-assisted: four published equal-mass Borromean orbits of the Newtonian $N$-body problem, with $N=6,12,15,18$, are spectrally unstable. The trace of the linearized flow over one period exceeds the largest value compatible with stability by a factor of more than $3$ in each case. Elementary algebra used in both parts is formalized in $32$ Lean~4 theorems. The topology is proved in writing and is not formalized. Together the results constrain two natural routes to stable Borromean orbits. They do not exclude such orbits elsewhere in phase space.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The Borromean rings are three closed curves of which no two are linked, although the three cannot be separated. Earlier releases~\cite{Crick2026Links,Crick2026Linked} proved that point masses under Newtonian gravity can move periodically along three tracks in space that form this link. The orbits found there have equal masses, and nothing was certified about their stability. This paper asks where a \emph{stable} Borromean orbit could be found.
+
+A natural idea is to add a heavy central body. Rings of light bodies around a dominant mass can be linearly stable; this has been known since Maxwell's work on Saturn's rings~\cite{Maxwell1859}. But if one mass dominates, every other body moves nearly on a Kepler ellipse over moderate times, and all these ellipses have a common focus. So the first question is topological: can Kepler ellipses with a common focus form the Borromean rings? We show that they cannot (Theorem~\ref{thm:unlink}), and that curves close to such ellipses can be Borromean only if two of them nearly touch (Theorem~\ref{thm:close}).
+
+The opposite choice is to give up the central body and let the rings hold themselves together, as in the published orbits. We show that four of them, with $N=6,12,15$ and $18$ bodies, are spectrally unstable (Theorem~\ref{thm:unstable}).
+
+\subsection{What is proved, and how}\label{sec:evidence}
+
+The paper combines three kinds of evidence, which we keep apart.
+\begin{description}[leftmargin=1.2em,itemsep=2pt,topsep=3pt]
+\item[Written proof.] Theorems~\ref{thm:unlink} and~\ref{thm:close}, Lemma~\ref{lem:mirror} and Proposition~\ref{prop:growth} are proved in the text. The proofs passed an internal automated review before release. They have not been through journal peer review.
+\item[Formalized in Lean.] The Lean~4 kernel~\cite{deMouraUllrich2021} has checked $32$ theorems of elementary algebra: the order of the semi-latera recta, the absence of cyclic nesting of any length, nesting from linking count zero, the shrinking inequality, the algebra of the trace test, and the algebra of the alternating mode of a ring. Curves, ambient isotopy, the argument with disjoint shells and Milnor's invariant are \emph{not} formalized. Section~\ref{sec:lean} gives the exact boundary.
+\item[Computer-assisted.] Theorem~\ref{thm:unstable} rests on a program with rigorous error bounds. The program itself has not been formally verified.
+\end{description}
+
+\subsection{Related work}\label{sec:related}
+
+\emph{Links made of circles and ellipses.} Freedman and Skora~\cite{FreedmanSkora1987} and Lindstr\"om and Zetterstr\"om~\cite{LindstromZetterstrom1991} proved that round circles cannot form the Borromean rings. Ellipses can. Howards~\cite{Howards2006} showed that the Borromean rings are the only Brunnian link of three components that is realized by convex plane curves, and Strange, Blair and Klotz~\cite{StrangeBlairKlotz2025} characterize Borromean triples of ellipses by a cyclic piercing pattern of their disks and give an algorithm to detect it. None of these works assumes a common focus.
+
+\emph{Linking of Kepler orbits.} Kholshevnikov and Vassiliev~\cite{KholshevnikovVassiliev1999} expressed the linking coefficient of \emph{two} confocal Kepler ellipses through their distances along the mutual line of nodes; Gronchi and Niederman~\cite{GronchiNiederman2020} study the nodal distance of such pairs. Lemma~\ref{lem:nodes} below is classical in this sense. For three or more confocal ellipses we searched arXiv, Crossref, zbMATH Open, MathOverflow and Zenodo in December~2026 and found no earlier statement of Theorem~\ref{thm:unlink}. The search has limits: some of the cited sources were available to us only as abstracts or bibliographic records, and literature that these services do not index was not covered.
+
+\emph{Topology and geometry of $N$-body motions.} Moore~\cite{Moore1993} studied the braids that planar motions trace in spacetime, and the figure-eight orbit~\cite{ChencinerMontgomery2000} is the best-known example. Calleja, Garc\'ia-Azpeitia, Lessard and Mireles James~\cite{CallejaEtAl2021} gave computer-assisted proofs of spatial choreographies along single torus knots. Montgomery~\cite{Montgomery2019} proved a constraint of a different kind on spatial motions: every bounded four-body solution with zero angular momentum is coplanar infinitely often. Kapela and Sim\'o~\cite{KapelaSimo2007} obtained computer-assisted proofs of linear stability for the figure eight. We use the opposite and much easier direction, a proof of instability from a trace.
+
+\emph{Stability of rings.} The stability of a planar ring of equal masses around a central body is classical: Maxwell~\cite{Maxwell1859}, Pendse~\cite{Pendse1935}, Scheeres and Vinh~\cite{ScheeresVinh1991}, Moeckel~\cite{Moeckel1994}, Roberts~\cite{Roberts2000}, Vanderbei and Kolemen~\cite{VanderbeiKolemen2007}, and recently Hu and Wu~\cite{HuWu2026} for elliptic rings. We cite the results in Section~\ref{sec:rings} and claim no part of them.
+
+\section{Two confocal ellipses}\label{sec:two}
+
+Fix a point $O$, taken as the origin. A \emph{Kepler ellipse} with focus $O$ in a plane $\Pi\ni O$ is the curve
+\begin{equation}\label{eq:ellipse}
+E=\{\,r(u)\,u : u\in\Pi,\ \abs{u}=1\,\},\qquad r(u)=\frac{p}{1+e\cdot u},\qquad p>0,\quad e\in\Pi,\quad \abs{e}<1 .
+\end{equation}
+Here $p$ is the semi-latus rectum and $e$ is the eccentricity vector, which points to the pericentre. Circles centred at $O$ are the case $e=0$. Each ray from $O$ in $\Pi$ meets $E$ exactly once, and the flat disk $D\subset\Pi$ bounded by $E$ contains $O$ in its interior.
+
+\begin{lemma}[Focal identity]\label{lem:focal}
+For every unit vector $u\in\Pi$,\quad $\dfrac1{r(u)}+\dfrac1{r(-u)}=\dfrac2p$.
+\end{lemma}
+\begin{proof}
+The left side is $\bigl((1+e\cdot u)+(1-e\cdot u)\bigr)/p$.
+\end{proof}
+
+\begin{lemma}[Line of nodes]\label{lem:nodes}
+Let $E_1,E_2$ be Kepler ellipses with focus $O$ in different planes, and let the unit vector $u$ span the common line of the planes. The ellipses are disjoint if and only if $r_1(u)\ne r_2(u)$ and $r_1(-u)\ne r_2(-u)$. In that case $\lk(E_1,E_2)=0$ if and only if one of the following holds:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item $r_1(u)<r_2(u)$ and $r_1(-u)<r_2(-u)$. We say that $E_1$ is \emph{inside} $E_2$ and write $E_1\prec E_2$.
+\item $r_1(u)>r_2(u)$ and $r_1(-u)>r_2(-u)$, that is, $E_2\prec E_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The plane $\Pi_2$ meets $\Pi_1$ in the line $\R u$, so $E_1$ meets $\Pi_2$ exactly in the points $r_1(u)u$ and $-r_1(-u)u$. This gives the first claim. The curve $E_1$ crosses $\Pi_2$ transversally at these two points, and in opposite directions, because it runs once around $O$ in $\Pi_1$. The first point lies in the disk $D_2$ if and only if $r_1(u)<r_2(u)$, the second if and only if $r_1(-u)<r_2(-u)$. The linking number is the signed number of crossings of $E_1$ with $D_2$. It is $\pm1$ if exactly one of the points lies in $D_2$, and $0$ if both or neither do.
+\end{proof}
+
+If the planes coincide and the ellipses are disjoint, both enclose $O$, so one lies in the open disk of the other. We then use the same notation: $E_1\prec E_2$ means $r_1(u)<r_2(u)$ for every unit vector $u$ of the plane. The linking number of coplanar disjoint curves is zero.
+
+\begin{lemma}[Order]\label{lem:order}
+If $E_1\prec E_2$, then $p_1<p_2$.
+\end{lemma}
+\begin{proof}
+For some unit vector $u$ we have $1/r_1(u)>1/r_2(u)$ and $1/r_1(-u)>1/r_2(-u)$. Add the two inequalities and use Lemma~\ref{lem:focal}: $2/p_1>2/p_2$.
+\end{proof}
+
+So for disjoint confocal ellipses with linking number zero, a relation between curves in space is decided by one number for each curve: $E_1\prec E_2$ holds exactly when $p_1<p_2$, and $p_1=p_2$ is impossible.
+
+\section{Any number of confocal ellipses}\label{sec:many}
+
+\begin{theorem}\label{thm:unlink}
+Let $E_1,\dots,E_n$ be pairwise disjoint Kepler ellipses in $\R^3$ with a common focus and with $\lk(E_i,E_j)=0$ for all $i\ne j$. Then $E_1\cup\dots\cup E_n$ is an unlink: the curves bound pairwise disjoint embedded disks.
+\end{theorem}
+
+\begin{proof}
+\emph{Order.} By Lemma~\ref{lem:nodes} and the remark after it, any two of the ellipses are comparable under $\prec$. By Lemma~\ref{lem:order} the numbers $p_i$ are pairwise different, and we may number the ellipses so that $p_1<\dots<p_n$. Then $E_i\prec E_j$ for all $i<j$.
+
+\emph{Shrinking.} Let $a_i$ and $b_i$ be the minimum and maximum of $r_i$. Put $s_n=1$ and, going down, $s_i=\min\bigl(s_{i+1},\,s_{i+1}a_{i+1}/(2b_i)\bigr)$. Then $0<s_1\le\dots\le s_n=1$ and $s_ib_i<s_{i+1}a_{i+1}$. For $t\in[0,1]$ let $s_i(t)=(1-t)+ts_i$ and $E_i^t=s_i(t)E_i$. For $i<j$ we have $s_i(t)\le s_j(t)$. If the planes of $E_i$ and $E_j$ differ, the curves $E_i^t$ and $E_j^t$ can meet only on the common line, and there
+\[
+s_i(t)\,r_i(\pm u)<s_j(t)\,r_j(\pm u).
+\]
+If the planes coincide, the same inequality holds on every ray. Hence the curves stay disjoint for all $t$. Each stage is a smooth embedding, so by the isotopy extension theorem the links at $t=0$ and $t=1$ are ambient isotopic.
+
+\emph{Disjoint shells.} At $t=1$ the curve $E_i^1$ lies in the spherical shell $S_i=\{s_ia_i\le\abs{x}\le s_ib_i\}$, and these shells are pairwise disjoint. Inside its plane, $E_i^1$ is star-shaped about $O$. Moving each point along its ray deforms it, within $S_i$, to a circle of some radius $R_i$ about $O$. This is a great circle of the sphere $\abs{x}=R_i$ and bounds a hemisphere of that sphere. The spheres are pairwise disjoint, and so are the hemispheres.
+\end{proof}
+
+\begin{corollary}\label{cor:borromean}
+Kepler ellipses with a common focus never form the Borromean rings. More generally, they form no Brunnian link with three or more components, and no nontrivial link in which all pairwise linking numbers vanish.
+\end{corollary}
+\begin{proof}
+In a Brunnian link with at least three components every two components form an unlink, so all linking numbers vanish. Apply Theorem~\ref{thm:unlink}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{fig_links}
+\caption{Three ellipses in different planes, no two of them linked. (a)~With a common focus (dot) they are nested by semi-latus rectum and can be shrunk apart one after another. (b)~With a common centre (dot), the ellipses $x^2/4+y^2=1$, $y^2/4+z^2=1$, $z^2/4+x^2=1$ in the coordinate planes are nested cyclically and form the Borromean rings. White gaps mark the lower strand.}\label{fig:links}
+\end{figure}
+
+\begin{remark}[The focus is essential]\label{rem:centre}
+An ellipse with \emph{centre} $O$ satisfies $r(u)=r(-u)$. The two inequalities in Lemma~\ref{lem:order} then coincide, and nothing links them to a single size parameter. The three ellipses of Figure~\ref{fig:links}(b) show what goes wrong: on each coordinate axis one ellipse passes at distance $1$ and the next one at distance $2$, cyclically. This is the classical picture of the Borromean rings~\cite{CromwellBeltramiRampichini1998}. Centred ellipses are the orbits of a linear (Hooke) force, Kepler ellipses those of an inverse-square force. The obstruction is a property of the Kepler problem and not of ellipses.
+\end{remark}
+
+\begin{remark}[Slight generalization]\label{rem:odd}
+The proof uses only that $e\cdot u$ is an odd function of $u$. The theorem therefore holds, with the same proof, for smooth plane curves $r(u)=p/(1+g(u))$ around $O$ with $g(-u)=-g(u)$ and $\abs{g}<1$.
+\end{remark}
+
+\begin{remark}[Hypotheses]\label{rem:hyp}
+The condition on linking numbers is needed, since two confocal ellipses can form a Hopf link. The theorem concerns ellipses as curves. It says nothing about the bodies that move on them.
+\end{remark}
+
+As a sanity check independent of the proof, a small program tests pseudorandom ellipses in exact integer arithmetic. Among $20000$ triples with a common focus, $792$ are pairwise disjoint and pairwise unlinked. None of them is nested cyclically, and all follow the order of $p$. With the same planes and a common centre, $19856$ triples are pairwise unlinked and $1338$ of them are nested cyclically.
+
+\section{Curves close to confocal ellipses}\label{sec:close}
+
+\emph{Link homotopy} allows each component of a link to cross itself, while different components must stay disjoint. Milnor~\cite{Milnor1954} introduced this notion. If all pairwise linking numbers of a three-component link vanish, his triple linking number $\bar\mu(123)$ is an integer, well defined up to sign under changes of order and orientation, and invariant under link homotopy. It is $0$ for the unlink and $\pm1$ for the Borromean rings; see also Habegger and Lin~\cite{HabeggerLin1990}.
+
+\begin{theorem}\label{thm:close}
+Let $\gamma_1,\gamma_2,\gamma_3:S^1\to\R^3$ be closed curves with pairwise disjoint images, pairwise linking number $0$ and $\bar\mu(123)\neq0$. Let $E_1,E_2,E_3$ be Kepler ellipses with a common focus, and let $e_i:S^1\to E_i$ be homeomorphisms with $\abs{\gamma_i(\theta)-e_i(\theta)}\le\delta$ for all $\theta$. Then two of the curves $\gamma_i$ come within distance $2\delta$ of each other.
+\end{theorem}
+\begin{proof}
+Let $d$ be the smallest distance between points of different curves and suppose that $d>2\delta$. Put $\gamma_i^s=(1-s)\gamma_i+s\,e_i$ for $s\in[0,1]$. Every point moves by at most $s\delta$, so points of different curves stay at distance at least $d-2s\delta>0$. This is a link homotopy, and it preserves the linking numbers and $\bar\mu(123)$. At $s=1$ it reaches the ellipses, which are therefore pairwise disjoint and pairwise unlinked. By Theorem~\ref{thm:unlink} they form an unlink, so $\bar\mu(123)=0$, a contradiction.
+\end{proof}
+
+The ellipses $E_i$ need not be disjoint in the hypothesis. Read backwards, the theorem gives a lower bound: a Borromean triple of curves with mutual distance at least $d$ cannot be approximated by confocal Kepler ellipses better than $d/2$.
+
+\begin{corollary}\label{cor:ladder}
+Consider the published equal-mass Borromean orbits with $N=6,12,15,18$ (unit masses, $G=1$, period $2\pi$). For every choice of a common focus, of three Kepler ellipses with this focus and of parametrizations that run once around them, at least one of the three tracks has uniform distance at least $0.0954$, $0.3003$, $0.4113$ and $0.4787$, respectively, from its ellipse.
+\end{corollary}
+\begin{proof}
+The companion release~\cite{Crick2026Linked} certifies that the tracks form the Borromean rings and that their mutual distances are at least $0.190899$, $0.600625$, $0.822667$ and $0.957448$. Divide by $2$ and round down.
+\end{proof}
+
+\begin{corollary}\label{cor:limit}
+If the tracks of a sequence of Borromean orbits converge uniformly to three Kepler ellipses with a common focus, then these limit ellipses are not pairwise disjoint.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:close} the smallest distance between two tracks tends to $0$. Pass to the limit on the compact ellipses.
+\end{proof}
+
+How much contact is forced? If the cyclic nesting of the Borromean pattern survives weakly in the limit, meaning that $r_1\le r_2$, $r_2\le r_3$ and $r_3\le r_1$ at the respective nodes, then the argument of Lemma~\ref{lem:order} gives $p_1=p_2=p_3$, and the ellipses touch at all six node points. This rigidity statement is formalized as \code{cyclic_limit_is_tangent}. Without the extra hypothesis it is false:
+
+\begin{example}\label{ex:onepoint}
+Take the planes $z=0$, $y=z$ and $y=0$, which share the $x$-axis, and the ellipses with $(p,\abs{e})=(1,0)$, $(1.2,0.2)$, $(1.5,0.5)$, whose eccentricity vectors point along the positive $x$-axis. All three pass through $P=(1,0,0)$. At every other angle from the positive $x$-axis $r_1<r_2<r_3$; on the negative $x$-axis the distances are $1$, $1.5$ and $3$. So the ellipses meet only in $P$. Scale them apart by a factor close to $1$, pull a short piece of each curve into a small ball near $P$ so that the three pieces run in parallel, and insert the commutator of two generators of the pure braid group on three strands. The linking numbers stay $0$, and $\bar\mu(123)$ changes from $0$ to $\pm1$, because the first nonvanishing Milnor numbers add when string links are stacked~\cite{HabeggerLin1990}. The resulting curves are as close to the three ellipses as we like, although the ellipses have different semi-latera recta and a single common point.
+\end{example}
+
+\section{Two obstructions for symmetric rings}\label{sec:symmetric}
+
+The search for Borromean orbits usually starts from three equal rings in orthogonal planes. Two short observations limit the symmetries that one can impose.
+
+\begin{lemma}[Mirror lemma]\label{lem:mirror}
+Let $G\subset\R^3$ be a closed curve with $G=-G$, and let $\sigma$ be the reflection in a plane through the origin. Then $G\cap\sigma(G)\neq\emptyset$.
+\end{lemma}
+\begin{proof}
+The curve is connected and contains $x$ and $-x$, so it meets the mirror plane. A point of $G$ in the mirror plane is fixed by $\sigma$ and lies on both curves.
+\end{proof}
+
+Suppose that three rings are permuted by $(x,y,z)\mapsto(z,x,y)$ and that the orbit is also invariant, up to time reversal, under the exchange $x\leftrightarrow z$. This exchange is a reflection and swaps two of the rings. If each ring is centrally symmetric, as it is when $q(t+T/2)=-q(t)$, those two tracks intersect. So an orbit with both symmetries is never a link. This agrees with the symmetry of the usual model of the Borromean rings, which does not include such exchanges~\cite{CromwellBeltramiRampichini1998}. Symmetry constraints that force collisions are studied systematically by Ferrario and Terracini~\cite{FerrarioTerracini2004}.
+
+\begin{proposition}[First order]\label{prop:first}
+Let three circular rings of equal radius lie in orthogonal planes around a dominant centre. Assume that to first order the radius of ring $i$ at a node is shifted by $c\,m_i+a\,m_j+b\,m_l$, where $m_i$ is the mass of the ring itself, $m_j$ that of the ring met at this node, $m_l$ that of the third ring, and the constants $a,b,c$ are the same for all three rings. Then the three cyclic gaps are
+\[
+(a-c)(m_2-m_1),\qquad (a-c)(m_3-m_2),\qquad (a-c)(m_1-m_3).
+\]
+Their sum is zero, so they never have a common sign, and the rings are not Borromean at first order.
+\end{proposition}
+\begin{proof}
+At the node of rings $1$ and $2$ the difference of the shifts is $(cm_1+am_2+bm_3)-(cm_2+am_1+bm_3)=(a-c)(m_2-m_1)$, and the other two follow cyclically. In the Borromean pattern the three gaps have the same nonzero sign.
+\end{proof}
+
+The assumption holds, by symmetry, when the rings carry equally many bodies, turn in cyclically compatible directions with equal phase differences from each ring to the next, and there is no first-order resonance with the eccentricity mode of the Kepler problem, which excludes three bodies per ring. The algebra is formalized. The reduction to these three constants is not.
+
+\section{Four Borromean orbits are spectrally unstable}\label{sec:unstable}
+
+\subsection{Statement}
+
+We consider $N$ unit masses with $G=1$. The orbits of~\cite{Crick2026Linked} have $N=3k$ bodies on three tracks, with $k$ bodies equally spaced in time on each track, period $T=2\pi$ and an inertial frame. Let $M$ be the \emph{monodromy matrix}, the linearized flow over one period on the full phase space of dimension $6N$. Its eigenvalues are the Floquet multipliers. An orbit is \emph{spectrally unstable} if some multiplier does not have modulus $1$. As $M$ is symplectic, some multiplier then has modulus greater than~$1$.
+
+\begin{theorem}[computer-assisted]\label{thm:unstable}
+The published equal-mass Borromean orbits with $N=6$, $12$, $15$ and $18$ bodies are spectrally unstable. The trace of $M$ lies in the interval given in Table~\ref{tab:traces}, and $M$ has a multiplier whose modulus is at least the value in the last column.
+\end{theorem}
+
+\begin{table}[t]
+\centering\small
+\caption{Certified enclosures of the trace of the monodromy matrix. If all multipliers had modulus $1$, the trace would be at most $6N$ in absolute value. Last column: $\tr M/(6N)$, rounded down, a lower bound for the largest modulus of a multiplier.}\label{tab:traces}
+\begin{tabular}{@{}rrrcrr@{}}
+\toprule
+$N$ & $k$ & limit $6N$ & certified enclosure of $\tr M$ & excess over $6N$ & $\max\abs{\mu}\ge$ \\
+\midrule
+$6$ & $2$ & $36$ & $[114.053760,\ 119.711147]$ & $\ge78.053760$ & $3.168$ \\
+$12$ & $4$ & $72$ & $[436.260676,\ 438.467173]$ & $\ge364.260676$ & $6.059$ \\
+$15$ & $5$ & $90$ & $[892.898828,\ 902.464255]$ & $\ge802.898828$ & $9.921$ \\
+$18$ & $6$ & $108$ & $[1989.306290,\ 1990.763767]$ & $\ge1881.306290$ & $18.419$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The statement concerns the linearized equations at these four orbits. We claim nothing about other values of $N$, unequal masses or nonlinear dynamics. In particular, the published ladder also contains orbits with $N=9,21,24,27,30$, which are not covered here.
+
+\subsection{Trace test and time-shift symmetry}
+
+Let $y''=A(t)y$ be the variational equation, with $A(t)$ symmetric of size $3N$, and let $\Phi(t,s)$ be its flow in the variables $(y,y')$. The orbit satisfies $q_i(t+T/k)=q_{\pi(i)}(t)$, where the permutation $\pi$ moves each body to its successor on the same track, so $\pi^k=\mathrm{id}$. Let $P$ act on $y$ and $y'$ by $(Pv)_{\pi(i)}=v_i$, and put
+\[
+M_1=P\,\Phi(T/k,0).
+\]
+Since $P\,\Phi(t+T/k,T/k)=\Phi(t,0)\,P$, induction gives $M_1^m=P^m\,\Phi(mT/k,0)$, and hence $M_1^k=M$.
+
+\begin{lemma}\label{lem:trace}
+If all Floquet multipliers have modulus $1$, then $\abs{\tr M_1^j}\le6N$ for every $j\ge1$. In general $\max\abs{\mu}\ge\abs{\tr M}/(6N)$.
+\end{lemma}
+\begin{proof}
+If $\lambda$ is an eigenvalue of $M_1$, then $\lambda^k$ is one of $M$. So $\abs\lambda=1$ in the first case, and the trace of $M_1^j$ is a sum of $6N$ numbers of modulus $1$. The second claim bounds a sum of $6N$ eigenvalues by $6N$ times the largest modulus.
+\end{proof}
+
+It suffices to integrate over $T/k$ instead of a full period, which keeps the error bounds small. No eigenvalue has to be computed. For $N=12$, $15$ and $18$ a shorter power already violates the bound: $\tr M_1^3\in[-91.082698,-90.780895]$ for $N=12$, $\tr M_1^4\in[-185.539436,-183.374558]$ for $N=15$, and $\tr M_1^5\in[-502.766447,-502.378662]$ for $N=18$.
+
+\subsection{Rigorous error bounds}\label{sec:errors}
+
+\emph{Distance to a computable orbit.} The existence proof of the companion release is run again. A contraction in a weighted Fourier space maps the ball of radius $\rho$ around an explicit trigonometric polynomial $a$ into the ball of radius $\kappa\rho$, where $\kappa<1$ is certified. The periodic orbit $q^*$ is the fixed point, so $\norm{q^*-a}\le\kappa\rho$ in that space. The norm there controls the supremum norm with constant $\sqrt{1+\pi^2/3}<2.0712$. The program uses $2.1$ and obtains $\abs{q^*(t)-a(t)}\le\eps_0$ with $\eps_0$ as in Table~\ref{tab:errors}. The Fourier centres are the ones certified in~\cite{Crick2026Linked}, as a comparison of their hashes confirms, so the statement is about the same orbits.
+
+\emph{Taylor steps.} The interval $[0,T/k]$ is divided into $252$, $126$, $101$ and $84$ steps for the four orbits, respectively. On each step the flow of the variational equation along $a$ is expanded to order $20$ in fixed-point arithmetic with $256$-bit integers and $192$ fraction bits. Let $h$ be the step and $\gamma$ a bound for the generator on a complex disk of radius $R>2h$ on which all pairs of bodies stay separated. By Cauchy's estimate the remainder of a Taylor polynomial of degree $m$ is at most
+\[
+\frac{2\,e^{\gamma R}\,(h/R)^{m}}{1-h/R}.
+\]
+The program evaluates this bound for several radii and keeps the smallest one. Each admissible radius gives a valid bound, so choosing afterwards is legitimate. The selected radii are $0.08$ for $N=6,12$ and $0.07$ for $N=15,18$.
+
+\emph{From $a$ to the true orbit.} The third derivatives of $1/r$ are at most $6/r^4$ in operator norm. This bounds the difference of the matrices $A(t)$ along $a$ and along $q^*$ by a multiple of $\eps_0/r^4$, summed over the pairs. Duhamel's formula turns it into an error of the flow over one step.
+
+\emph{Transport.} In the coordinates $(y,y'/w)$ with a fixed weight $w>0$, the flow $X$ from time $0$ is conformally symplectic, so $\norm{X^{-1}}=\norm{X}$. If $\widetilde X$ is the computed flow and $d_i$ the error committed in step $i$, then
+\[
+X(s)-\widetilde X(s)=-\sum_{i<s}X(s)\,X(i+1)^{-1}\,d_i ,
+\]
+and each term is bounded by $\norm{X(s)}\,\norm{X(i+1)}\,\norm{d_i}$. The powers $M_1^j$ are treated by a telescoping sum. A trace is a sum of $6N$ entries, so its error is at most $6N$ times the norm of the matrix error.
+
+\emph{Rounding.} The matrix products carry explicit rounding bounds. Scalar error bounds are evaluated in double precision, and after every operation they are enlarged by a relative factor $1+2^{-40}$, which exceeds the rounding error of the operation.
+
+\begin{table}[t]
+\centering\small
+\caption{Data of the certificates. All bounds are rounded in the safe direction. The last two columns belong to Section~\ref{sec:linktype}.}\label{tab:errors}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$N$ & ratio $\kappa\le$ & $\eps_0\le$ & body distance $\ge$ & error of $M_1\le$ & end ellipse axes & gap $\ge$ \\
+\midrule
+$6$ & $6.13\times10^{-3}$ & $1.29\times10^{-10}$ & $1.048$ & $5.90\times10^{-4}$ & $1.533,\ 0.637$ & $0.0128$ \\
+$12$ & $4.99\times10^{-3}$ & $1.05\times10^{-10}$ & $0.903$ & $4.73\times10^{-6}$ & $1.983,\ 1.104$ & $0.1090$ \\
+$15$ & $8.97\times10^{-3}$ & $1.89\times10^{-10}$ & $0.900$ & $5.81\times10^{-6}$ & $2.110,\ 1.325$ & $0.2467$ \\
+$18$ & $2.75\times10^{-3}$ & $5.77\times10^{-11}$ & $0.969$ & $4.44\times10^{-7}$ & $2.273,\ 1.399$ & $0.3024$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A second certificate of the link type}\label{sec:linktype}
+
+The companion release identifies the link by certified crossing diagrams. The present program gives an independent argument for the four orbits. A straight-line homotopy moves the first ring to a plane ellipse with centre at the origin and the half-axes listed in Table~\ref{tab:errors}; the other two rings follow by the cyclic symmetry. During the homotopy the polar angle of the first ring stays strictly monotone, so each ring stays embedded, and different rings stay disjoint, with the certified gap of the last column. The end position is a triple of congruent centred ellipses with unequal axes in the coordinate planes, as in Figure~\ref{fig:links}(b), which is the Borromean link $L6a4$. This step uses double precision with explicit Lipschitz and rounding slack, whereas the flow uses the fixed-point arithmetic described above. The instability statement does not depend on it.
+
+\subsection{Calibration and negative controls}
+
+Two orbits with known multipliers test the whole chain. For two unit masses on a common circle all multipliers equal $1$ and the trace is $12$; the program encloses this value with error at most $3.18\times10^{-9}$. For the Lagrange triangle the trace is $14+4\cosh(\sqrt2\,\pi)=184.062914\ldots$, which is enclosed with error at most $3.38\times10^{-9}$.
+
+The program must also reject wrong input. In $14$ controls it receives altered data or a false claim, and it refuses each one for the expected reason. Appendix~\ref{app:controls} lists them. One control deserves mention: a small trefoil tied into one ring leaves all linking numbers unchanged but destroys the monotone polar angle, and the program detects it.
+
+\section{Rings with many bodies}\label{sec:rings}
+
+\subsection{The classical condition for one ring}
+
+For $k$ equal masses $m$ on a circle around a central mass $M_0$, linear stability is classical. For $2\le k\le6$ the configuration is linearly unstable for every mass ratio. For $k\ge7$ it is linearly stable exactly when $M_0/m$ exceeds a threshold $h_k$, and
+\begin{equation}\label{eq:maxwell}
+\lim_{k\to\infty}\frac{h_k}{k^3}=\frac{7\,\zeta(3)}{16\,\pi^3}\bigl(13+4\sqrt{10}\bigr)=0.43503658\ldots
+\end{equation}
+So each body may have at most about $2.29866/k^3$ of the central mass. The history runs from Maxwell~\cite{Maxwell1859} through Pendse~\cite{Pendse1935}, Moeckel~\cite{Moeckel1994} and Roberts~\cite{Roberts2000} to Vanderbei and Kolemen~\cite{VanderbeiKolemen2007}; see also~\cite{ScheeresVinh1991,HuWu2026}. We repeat only the calculation that produces the constant, because Lean checks its algebra. Let neighbours move alternately in opposite directions. Let $\omega$ be the turning rate, $o=\omega^2$, let $d$ be the distance between neighbours, and let $s=\tfrac72\zeta(3)\,m/d^3$ measure the tidal force of the ring on itself. In the rotating frame the radial stiffness is $3o-s$, the tangential stiffness is $2s$, and the Coriolis coupling is $2\omega$. With $x=\lambda^2$ this gives
+\begin{equation}\label{eq:disp}
+x^2+(o-s)\,x+2s\,(3o-s)=0,\qquad \text{discriminant}\quad (o-13s)^2-160\,s^2 .
+\end{equation}
+The mode oscillates only if both roots are real and not positive. This requires $o\ge s$ and a nonnegative discriminant, hence $o\ge(13+4\sqrt{10})\,s=25.6491\ldots\,s$. Inserting $o=M_0/R^3$ and $d=2\pi R/k$ gives~\eqref{eq:maxwell}. Lean proves the formula for the discriminant and the rational consequence $o\ge25\,s$.
+
+If no central body is present and all $3k$ masses lie within a factor $Q$ of each other, then $\omega^2$ is at most of order $Q\,m\,k\log k/L^3$ for rings of size $L$, while $s$ is of order $m\,k^3/L^3$. The same condition would then require $Q$ to grow at least like $k^2/\log k$. For tracks that do not turn rigidly this is a heuristic and not a theorem.
+
+\subsection{Growth over short times}
+
+For rings held by their own gravity we prove a weaker statement under explicit hypotheses. Where the hypotheses hold along a family of orbits, the linearized flow is not bounded uniformly in $k$.
+
+\begin{proposition}\label{prop:growth}
+Let $x''=A_k(t)\,x$, $k=1,2,\dots$, with $A_k(t)$ symmetric and continuous. Suppose there are times $t_k$ such that the largest eigenvalue $\alpha_k$ of $A_k(t_k)$ tends to infinity, and such that for every fixed $S>0$ and all $t$ with $\abs{t-t_k}\le S/\sqrt{\alpha_k}$
+\[
+\norm{A_k(t)}\le B\,\alpha_k ,\qquad \norm{A_k(t)-A_k(t_k)}\le\eta_k\,\alpha_k ,
+\]
+with $B$ independent of $k$ and $\eta_k\to0$. Let $X_k(t,t_k)$ be the flow in the norm of $(x,x'/\sqrt{\alpha_k})$. Then $\sup_t\norm{X_k(t,t_k)}\to\infty$ as $k\to\infty$.
+\end{proposition}
+\begin{proof}
+Let $v$ be a unit eigenvector of $A_k(t_k)$ for $\alpha_k$ and use the time $\tau=\sqrt{\alpha_k}\,(t-t_k)$. The equation with frozen matrix $A_k(t_k)$ has the solution $\cosh(\tau)\,v$. Let $x$ be the true solution with the same initial data and $y=x-\cosh(\tau)v$. Then
+\[
+\frac{d^2y}{d\tau^2}=\frac{A_k}{\alpha_k}\,y+\frac{A_k-A_k(t_k)}{\alpha_k}\cosh(\tau)\,v ,\qquad y(0)=y'(0)=0 .
+\]
+Gronwall's inequality gives $\abs{(y,dy/d\tau)}\le\eta_k\,S\cosh(S)\,e^{(1+B)S}$ at $\tau=S$, which tends to $0$ for fixed $S$. Hence $\liminf_k\sup_t\norm{X_k(t,t_k)}\ge\cosh S$. As $S$ is arbitrary, the claim follows.
+\end{proof}
+
+The hypotheses are plausible for rings of many bodies with nearly even spacing $d_k$: the alternating tangential displacement gives $\alpha_k$ at least about $7\zeta(3)\,m/d_k^3$, and the matrix changes on the much slower time scale of the orbit. We do not verify them for a specific family. Moreover, growth over a short time does not imply spectral instability. A periodic system can grow strongly within a period and still return to the identity. That the equal-mass Borromean orbits are unstable for \emph{all} large $k$ is therefore a conjecture, supported by the four certified cases, in which the trace grows quickly with $k$.
+
+\section{What the two results say together}\label{sec:together}
+
+The results restrict two simple strategies and leave the general question open.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+\item \emph{A dominant centre.} By~\eqref{eq:maxwell}, stability of rings with many bodies calls for a central mass that is larger than each ring body by a factor of order $k^3$. The more it dominates, the closer one expects the tracks to be to confocal Kepler ellipses, and Theorem~\ref{thm:close} then forces two Borromean tracks to approach each other at least at the same rate. A Borromean orbit of this type has to live with near contacts.
+\item \emph{No centre.} The four certified orbits are Borromean with well separated tracks and are far from confocal ellipses in the sense of Corollary~\ref{cor:ladder}. They are spectrally unstable.
+\end{itemize}
+
+\textbf{Scope.} Theorem~\ref{thm:close} is a topological obstruction for orbits \emph{near confocal Kepler ellipses}. It does not exclude stable Borromean orbits elsewhere in phase space, for example with unequal masses, with a centre of moderate mass, in a rotating frame, or with near contacts between tracks. Theorem~\ref{thm:unstable} concerns four individual orbits. Neither result is a proof that no stable Borromean orbit exists.
+
+\section{The formalization}\label{sec:lean}
+
+The Lean package \code{KeplerBorromeanCert} contains $32$ theorems. It uses Lean~4.37.0 and its core library only, with no external packages, no \code{sorry} and no added axioms. For $28$ theorems Lean reports the three standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}), for $2$ only \code{propext}, and for $2$ none. Integers stand for rational data after clearing denominators: on the common line of two planes, an ellipse with semi-latus rectum $p$ has reciprocal distances $(D+c)/(Dp)$ and $(D-c)/(Dp)$ with $\abs{c}<D$. Table~\ref{tab:lean} shows which step of the paper is covered.
+
+\begin{table}[t]
+\centering\small
+\caption{Boundary between the formalization and the written proofs.}\label{tab:lean}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}P{3.0cm}P{6.0cm}Y@{}}
+\toprule
+Statement & Checked by Lean & Written proof only \\
+\midrule
+Lemma~\ref{lem:nodes} & \code{unlinked_imp_nested}: count zero at the two nodes implies nesting & That the count is the linking number of the curves \\
+Lemma~\ref{lem:order} & \code{inside_imp_lt}, \code{nested_iff_lt}, \code{latus_injective} & Passage from curves to node data \\
+Theorem~\ref{thm:unlink} & \code{no_cyclic_nesting} (cycles of any length), \code{no_borromean_pattern}, \code{shrink_keeps_inside} & Isotopy, disjoint shells, hemispheres \\
+Remark~\ref{rem:centre} & \code{common_centre_is_cyclic} & That the centred ellipses are the Borromean rings (classical) \\
+Theorem~\ref{thm:close} & --- & Entire proof; Milnor's invariant is cited \\
+Weak cyclic limits & \code{cyclic_limit_is_tangent} & Relation to sequences of curves \\
+Lemma~\ref{lem:mirror} & --- & Entire proof \\
+Proposition~\ref{prop:first} & \code{first_order_gaps_cancel}, \code{no_first_order_borromean} & When the assumption holds \\
+Lemma~\ref{lem:trace} & \code{trace_test}: list of points $(\mathrm{re},\mathrm{im})/D$ & Matrices, eigenvalues, symmetry reduction \\
+Theorem~\ref{thm:unstable} & --- & Program with error bounds \\
+Equation~\eqref{eq:disp} & \code{disc_maxwell}, \code{roots_imp}, \code{stable_ring_turns_fast}, \code{mass_ratio_law} & Derivation of the stiffnesses \\
+Proposition~\ref{prop:growth} & --- & Entire proof \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The package includes statements that guard against vacuous hypotheses: linked pairs exist (\code{linked_pair_exists}), nested families of any size exist (\code{nested_family_exists}), and the factor $25$ cannot be raised to $26$ (\code{factor_nearly_sharp}). Appendix~\ref{app:theorems} lists all theorems.
+
+\section{Reproducibility and limitations}\label{sec:repro}
+
+Every computation ran once on x86\_64 and once on aarch64. The two Lean builds report the same axioms for the same theorems, and the independent checker \code{leanchecker} accepted a fresh replay on both machines, with no compiler warnings. The two instability runs, one for $N=6,12$ and one for $N=15,18$, gave identical results on both architectures. Table~\ref{tab:digests} lists the digests. Programs and files were renamed for release, so the digests of the instability runs changed with the labels; the package records the digest of the original run and that of the released form, and the released programs reproduced the latter in a further run on aarch64. The script \code{repro/verify_all.py} uses only the Python standard library. It recomputes the digests, checks the Lean sources, compares the numerical results quoted in this paper with the result files, and tests itself with damaged copies of the data.
+
+\begin{table}[t]
+\centering\small
+\caption{Digests (first 16 hexadecimal digits), equal on both architectures.}\label{tab:digests}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Computation & original run & released form & negative controls \\
+\midrule
+Lean axiom audit, $32$ theorems & \code{d4fe0526bc070137} & \code{d4fe0526bc070137} & $13$ of $13$ passed \\
+Instability, $N=6,12$ & \code{4c18d7bec8a61870} & \code{f2ad0ef73fb4bdbb} & $14$ of $14$ passed \\
+Instability, $N=15,18$ & \code{12d8a63e1c4ab341} & \code{0d4df1dd6e17a9e4} & run with $N=6,12$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Limitations.} (1)~The written proofs are not formalized and have not been peer reviewed. (2)~The instability program has not been formally verified. Agreement between two architectures rules out platform-dependent arithmetic, not a logical error common to both runs. (3)~The existence proofs and the distances between tracks are taken from the companion release and depend on its correctness; the existence proofs were run again. (4)~The results are about idealized point masses. They make no statement about a known astronomical system.
+
+\textbf{Data and code.} Sources, results and the verifier are in the repository \url{https://github.com/Keven-Crick/confocal-kepler-unlink-and-borromean-instability}, archived under DOI \code{10.5281/zenodo.25552278}, license Apache-2.0. The companion release has DOI \doi{10.5281/zenodo.25540154}.
+
+\appendix
+
+\section{Theorems of the Lean package}\label{app:theorems}
+
+All names have the prefix \code{KeplerBorromeanCert.}
+
+{\raggedright
+\medskip\noindent
+\emph{Confocal ellipses (17):}
+\thm{inside_imp_lt}, \thm{Family.In.lt}, \thm{Family.Chain.lt}, \thm{no_cyclic_nesting}, \thm{no_borromean_pattern}, \thm{unlinked_imp_nested}, \thm{nested_iff_lt}, \thm{latus_injective}, \thm{shrink_keeps_inside}, \thm{weak_imp_le}, \thm{weak_equal}, \thm{cyclic_limit_is_tangent}, \thm{first_order_gaps_cancel}, \thm{no_first_order_borromean}, \thm{common_centre_is_cyclic}, \thm{linked_pair_exists}, \thm{nested_family_exists}.
+
+\medskip\noindent
+\emph{Trace test and ring mode (15):}
+\thm{sq_le_imp_le}, \thm{trace_le_of_unit_circle}, \thm{reSum_flip}, \thm{length_flip}, \thm{flip_unit}, \thm{neg_trace_le_of_unit_circle}, \thm{trace_test}, \thm{stagger_ge_nearest}, \thm{complete_square}, \thm{disc_eq}, \thm{disc_maxwell}, \thm{roots_imp}, \thm{stable_ring_turns_fast}, \thm{factor_nearly_sharp}, \thm{mass_ratio_law}.\par}
+
+\section{Negative controls of the instability program}\label{app:controls}
+
+Each control runs the real program step on wrong input. All $14$ were rejected for the stated reason on both architectures.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}rYY@{}}
+\toprule
+& Altered input or false claim & Reason for rejection \\
+\midrule
+1 & One flipped bit in the seed file & Hash mismatch \\
+2 & One flipped bit in the engine source & Hash mismatch \\
+3 & One Fourier coefficient moved by $10^{-3}$ & Existence proof fails, residual too large \\
+4 & Repulsive force in the variational equation & Exact Lagrange trace is missed \\
+5 & Relabelling $P$ left out & Exact Lagrange trace is missed \\
+6 & Instability claimed for the two-body circle & Trace does not exceed the limit \\
+7 & Taylor order $3$ & Error bound too large \\
+8 & Step longer than half the analyticity radius & Step rejected \\
+9 & Orbit radius inflated to $10^{-3}$ & Error bound too large \\
+10 & Three bodies per ring assumed for $N=6$ & Bodies are not permuted by the time shift \\
+11 & Second ring placed on the first & Bodies are not separated \\
+12 & Small trefoil tied into one ring & Polar angle is not monotone \\
+13 & Round end circles in the homotopy & Rings are not certified disjoint \\
+14 & Axes of the end ellipse exchanged & Rings are not certified disjoint \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+{\small
+\bibliographystyle{plainnat}
+\bibliography{references}
+}
+
+\end{document}

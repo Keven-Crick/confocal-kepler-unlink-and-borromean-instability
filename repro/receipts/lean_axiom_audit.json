@@ -1,0 +1,252 @@
+{
+ "schema": "lean-axiom-audit/1",
+ "note": "Axioms reported by \"#print axioms\" for each theorem, in the order of lean/Audit.lean. audit_digest is the SHA-256 of the compact, key-sorted JSON of theorem -> sorted axiom list; stdout_sha256 is the SHA-256 of the text printed by Lean. repro/verify_all.py recomputes both from this table.",
+ "audit_digest": "d4fe0526bc0701379ba6955af003517cf70c2c7a5b6133ebe1b8ad5c2691970f",
+ "stdout_sha256": "2058e56a6b80ddd09faa6dff9d6f45e6830ea8c1e7ec3619c061c07bad149337",
+ "theorems": [
+  {
+   "name": "KeplerBorromeanCert.inside_imp_lt",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.Family.In.lt",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.Family.Chain.lt",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.no_cyclic_nesting",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.no_borromean_pattern",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.unlinked_imp_nested",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.nested_iff_lt",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.latus_injective",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.shrink_keeps_inside",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.weak_imp_le",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.weak_equal",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.cyclic_limit_is_tangent",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.first_order_gaps_cancel",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.no_first_order_borromean",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.common_centre_is_cyclic",
+   "axioms": [
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.linked_pair_exists",
+   "axioms": []
+  },
+  {
+   "name": "KeplerBorromeanCert.nested_family_exists",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.sq_le_imp_le",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.trace_le_of_unit_circle",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.reSum_flip",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.length_flip",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.flip_unit",
+   "axioms": [
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.neg_trace_le_of_unit_circle",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.trace_test",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.stagger_ge_nearest",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.complete_square",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.disc_eq",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.disc_maxwell",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.roots_imp",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.stable_ring_turns_fast",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  {
+   "name": "KeplerBorromeanCert.factor_nearly_sharp",
+   "axioms": []
+  },
+  {
+   "name": "KeplerBorromeanCert.mass_ratio_law",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
+ ]
+}

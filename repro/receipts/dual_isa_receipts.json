@@ -1,0 +1,86 @@
+{
+ "schema": "dual-isa-receipts/1",
+ "note": "Each computation ran once on x86_64 and once on aarch64. recorded_digest is the digest printed by the original run. For release, file names, a schema label and program headers were renamed; release_digest is the digest of the same payload with the released names and is recomputed by repro/verify_all.py. The numerical fields are unchanged, and the released Python programs have the same syntax trees as the programs that ran, apart from docstrings and the renamed literals. The Lean, lake and toolchain files are byte-identical to the files that were built (source_sha256).",
+ "runs": [
+  {
+   "computation": "lean_formalization",
+   "isa": "x86_64",
+   "result_file": "data/results/kepler_borromean_lean.json",
+   "result_sha256": "0a7accde53a5db1e72b1a7aef1c436f4927a70d8e68704e3a2e54b9945a01d70",
+   "recorded_digest": "d4fe0526bc0701379ba6955af003517cf70c2c7a5b6133ebe1b8ad5c2691970f",
+   "release_digest": "d4fe0526bc0701379ba6955af003517cf70c2c7a5b6133ebe1b8ad5c2691970f",
+   "recorded_stdout_sha256": "2058e56a6b80ddd09faa6dff9d6f45e6830ea8c1e7ec3619c061c07bad149337",
+   "verdict": "PASS",
+   "elapsed_s": 119.1
+  },
+  {
+   "computation": "lean_formalization",
+   "isa": "aarch64",
+   "result_file": "repro/receipts/results_aarch64/kepler_borromean_lean.json",
+   "result_sha256": "275c5416b0e0af96c4c98441382db76998d8c64c54e7fe1aff80d0d8ede66ffc",
+   "recorded_digest": "d4fe0526bc0701379ba6955af003517cf70c2c7a5b6133ebe1b8ad5c2691970f",
+   "release_digest": "d4fe0526bc0701379ba6955af003517cf70c2c7a5b6133ebe1b8ad5c2691970f",
+   "recorded_stdout_sha256": "2058e56a6b80ddd09faa6dff9d6f45e6830ea8c1e7ec3619c061c07bad149337",
+   "verdict": "PASS",
+   "elapsed_s": 52.5
+  },
+  {
+   "computation": "ladder_instability_part_a",
+   "isa": "x86_64",
+   "result_file": "data/results/ladder_instability_part_a_n6_n12.json",
+   "result_sha256": "fdbf84d5debf65c41b4e5c45adf5e077a0c52d34f2d8eaceee0e55ccdfcb4bf2",
+   "recorded_digest": "4c18d7bec8a618703add9b0fb52ef860804a4812a97c58458cf0e402fa3d2c4f",
+   "release_digest": "f2ad0ef73fb4bdbb22533027d72194ea1e43c9202cd678de43fb7172d40e32a3",
+   "verdict": "PASS",
+   "elapsed_s": 1001.0
+  },
+  {
+   "computation": "ladder_instability_part_a",
+   "isa": "aarch64",
+   "result_file": "repro/receipts/results_aarch64/ladder_instability_part_a_n6_n12.json",
+   "result_sha256": "525fcf0d5ae36a87a539d84decb33daf92ed7459bc5d322b8682c2d6c7d3b550",
+   "recorded_digest": "4c18d7bec8a618703add9b0fb52ef860804a4812a97c58458cf0e402fa3d2c4f",
+   "release_digest": "f2ad0ef73fb4bdbb22533027d72194ea1e43c9202cd678de43fb7172d40e32a3",
+   "verdict": "PASS",
+   "elapsed_s": 245.7
+  },
+  {
+   "computation": "ladder_instability_part_b",
+   "isa": "x86_64",
+   "result_file": "data/results/ladder_instability_part_b_n15_n18.json",
+   "result_sha256": "f6db97edf0088944cc1cde4cc7fa4243b1f3af31b724665bc8c20ffd97c46c3c",
+   "recorded_digest": "12d8a63e1c4ab341dc3f9f07afc1cfded2e1f80668a5277a22c1416e17dbef03",
+   "release_digest": "0d4df1dd6e17a9e49776d999ef3e0268d9e9e8d44a54d7051070a21136878ffb",
+   "verdict": "PASS",
+   "elapsed_s": 1383.2
+  },
+  {
+   "computation": "ladder_instability_part_b",
+   "isa": "aarch64",
+   "result_file": "repro/receipts/results_aarch64/ladder_instability_part_b_n15_n18.json",
+   "result_sha256": "50bdfe65cdb7482fe17add33d602435ff5167085aecacee71c42aa907b973dad",
+   "recorded_digest": "12d8a63e1c4ab341dc3f9f07afc1cfded2e1f80668a5277a22c1416e17dbef03",
+   "release_digest": "0d4df1dd6e17a9e49776d999ef3e0268d9e9e8d44a54d7051070a21136878ffb",
+   "verdict": "PASS",
+   "elapsed_s": 397.1
+  }
+ ],
+ "release_reruns": [
+  {
+   "computation": "ladder_instability_part_a",
+   "isa": "aarch64",
+   "program": "src/ladder_instability.py as released",
+   "release_digest": "f2ad0ef73fb4bdbb22533027d72194ea1e43c9202cd678de43fb7172d40e32a3",
+   "verdict": "PASS",
+   "elapsed_s": 217.4
+  },
+  {
+   "computation": "ladder_instability_part_b",
+   "isa": "aarch64",
+   "program": "src/ladder_instability.py as released",
+   "release_digest": "0d4df1dd6e17a9e49776d999ef3e0268d9e9e8d44a54d7051070a21136878ffb",
+   "verdict": "PASS",
+   "elapsed_s": 335.1
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "schema": "companion-track-separation/1",
+ "source_doi": "10.5281/zenodo.25540154",
+ "source_title": "The Mathematics of Linked Gravitational Orbits: Computer-Assisted Existence, Spectral Stability, Continuum Borromean Limits, and Formal Mass-Simplex Laws",
+ "source_version": "1.0.0",
+ "note": "Certified lower bounds copied from the companion release. center_coeffs_sha256 identifies the Fourier centre and equals the field existence/center of the instability results.",
+ "orbits": {
+  "BorrOrtho6b": {
+   "source_file": "data/results/certify_borromean_ortho6.json",
+   "source_pointer": "/certified_witnesses/0/gauss_linking/min_track_dist_lower",
+   "min_track_dist_lower": "0.190899",
+   "pairwise_linking_numbers": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "center_coeffs_sha256": "6fefd44ef955b500"
+  },
+  "BorrOrtho12_zero": {
+   "source_file": "data/results/certify_borromean_family.json",
+   "source_pointer": "/certified_witnesses/1/gauss_linking/min_track_dist_lower",
+   "min_track_dist_lower": "0.600625",
+   "pairwise_linking_numbers": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "center_coeffs_sha256": "e1874d76dfa1245c"
+  },
+  "BorrOrtho15_phi_zero": {
+   "source_file": "data/results/certify_borr_ortho15.json",
+   "source_pointer": "/certified_witnesses/0/gauss_linking/min_track_dist_lower",
+   "min_track_dist_lower": "0.822667",
+   "pairwise_linking_numbers": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "center_coeffs_sha256": "0497fcfac6169e55"
+  },
+  "BorrOrtho18_phi_zero": {
+   "source_file": "data/results/certify_even_18_24_30.json",
+   "source_pointer": "/certified_witnesses/0/gauss_linking/min_track_dist_lower",
+   "min_track_dist_lower": "0.957448",
+   "pairwise_linking_numbers": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "center_coeffs_sha256": "756c4767d96eb5fd"
+  }
+ }
+}

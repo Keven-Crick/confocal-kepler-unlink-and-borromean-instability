@@ -1,0 +1,14 @@
+{
+ "schema": "confocal-check/1",
+ "triples": 20000,
+ "seed": 53,
+ "common_focus": {
+  "pairwise_unlinked": 792,
+  "cyclic": 0,
+  "order_violations": 0
+ },
+ "common_centre": {
+  "pairwise_unlinked": 19856,
+  "cyclic": 1338
+ }
+}

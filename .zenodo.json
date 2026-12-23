@@ -1,0 +1,24 @@
+{
+  "title": "Unlinked Confocal Kepler Ellipses and the Instability of Borromean Gravitational Orbits",
+  "description": "Version 1.0.0. Full paper, Lean 4 sources, instability certifier, input data and result files from two processor architectures. (1) Written proof: finitely many pairwise disjoint Kepler ellipses in space with one common focus and pairwise linking number zero form an unlink, so they never form the Borromean rings. The eccentricities cancel in the focal identity 1/r(u) + 1/r(-u) = 2/p, and nesting becomes the strict order of the semi-latera recta p. (2) Written proof, using Milnor's triple linking number (1954): if three disjoint curves with pairwise linking number zero and nonzero triple number are each within delta of a confocal Kepler ellipse, two of them come within 2 delta of each other. (3) Computer-assisted: the published equal-mass Newtonian Borromean orbits with N = 6, 12, 15 and 18 bodies (10.5281/zenodo.25540154) are spectrally unstable; the trace of the monodromy matrix is at least 114.05, 436.26, 892.89 and 1989.30, against the limits 36, 72, 90 and 108. (4) Formalized in Lean 4.37.0, core library only, 32 theorems: the order of the semi-latera recta, no cyclic nesting of any length, nesting from linking count zero, the shrinking inequality, and the algebra of the trace test and of the alternating ring mode. Not formalized: curves, ambient isotopy, the argument with disjoint shells, link homotopy and Milnor's invariant. The stability condition for rings around a central mass is classical (Maxwell, Pendse, Moeckel, Roberts, Vanderbei and Kolemen) and is cited. Scope: a topological obstruction near confocal Kepler ellipses and a linear statement about four orbits; stable Borromean orbits elsewhere in phase space are not excluded. The certifier has not been formally verified, and the paper has not been peer reviewed.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "keywords": [
+    "Kepler ellipse",
+    "Borromean rings",
+    "link homotopy",
+    "n-body problem",
+    "Floquet multipliers",
+    "computer-assisted proof",
+    "Lean 4"
+  ]
+}

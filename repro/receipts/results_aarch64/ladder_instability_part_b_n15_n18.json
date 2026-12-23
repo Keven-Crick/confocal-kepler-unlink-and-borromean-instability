@@ -1,0 +1,146 @@
+{
+ "schema": "ladder-instability/2",
+ "mode": "ladder",
+ "calibration": {
+  "kepler2": {
+   "exact": "12",
+   "error_upper": "3.178e-09"
+  },
+  "lagrange3": {
+   "exact": "14+4cosh(sqrt2 pi)",
+   "value": "184.062914",
+   "error_upper": "3.372e-09",
+   "unstable_certified": true
+  }
+ },
+ "orbits": {
+  "BorrOrtho15_phi_zero": {
+   "N": 15,
+   "k": 5,
+   "dim": 90,
+   "steps": 101,
+   "order": 20,
+   "disk_radius": "0.07",
+   "taylor_tail_upper": "8.540e-14",
+   "w_upper": "2.632748e+00",
+   "pair_distance_lower": "9.001908e-01",
+   "flow_error_upper": "5.801679e-06",
+   "traces": [
+    {
+     "j": 1,
+     "trace_lo": "-0.352050",
+     "trace_hi": "-0.351004"
+    },
+    {
+     "j": 2,
+     "trace_lo": "6.888112",
+     "trace_hi": "6.918788"
+    },
+    {
+     "j": 3,
+     "trace_lo": "3.133124",
+     "trace_hi": "3.483013"
+    },
+    {
+     "j": 4,
+     "trace_lo": "-185.539436",
+     "trace_hi": "-183.374558"
+    },
+    {
+     "j": 5,
+     "trace_lo": "892.898828",
+     "trace_hi": "902.464255"
+    }
+   ],
+   "best_power": 5,
+   "margin_lower": "802.898828",
+   "unstable_certified": true,
+   "link": {
+    "ellipse": [
+     "2.110",
+     "1.325"
+    ],
+    "angle_margin": "2.5337",
+    "cells": 1024,
+    "homotopy_gap_lower": "0.2467",
+    "link": "L6a4 (standard three ellipses, unequal axes)"
+   },
+   "existence": {
+    "velocity_radius_upper": "1.194771e-07",
+    "self_map_ratio": "8.966699e-03",
+    "center": "0497fcfac6169e55",
+    "sup_radius_upper": "1.883028e-10"
+   }
+  },
+  "BorrOrtho18_phi_zero": {
+   "N": 18,
+   "k": 6,
+   "dim": 108,
+   "steps": 84,
+   "order": 20,
+   "disk_radius": "0.07",
+   "taylor_tail_upper": "8.981e-14",
+   "w_upper": "2.653870e+00",
+   "pair_distance_lower": "9.695300e-01",
+   "flow_error_upper": "4.430512e-07",
+   "traces": [
+    {
+     "j": 1,
+     "trace_lo": "0.265256",
+     "trace_hi": "0.265353"
+    },
+    {
+     "j": 2,
+     "trace_lo": "2.399977",
+     "trace_hi": "2.401840"
+    },
+    {
+     "j": 3,
+     "trace_lo": "8.340038",
+     "trace_hi": "8.356133"
+    },
+    {
+     "j": 4,
+     "trace_lo": "42.081033",
+     "trace_hi": "42.170510"
+    },
+    {
+     "j": 5,
+     "trace_lo": "-502.766447",
+     "trace_hi": "-502.378662"
+    },
+    {
+     "j": 6,
+     "trace_lo": "1989.306290",
+     "trace_hi": "1990.763767"
+    }
+   ],
+   "best_power": 6,
+   "margin_lower": "1881.306290",
+   "unstable_certified": true,
+   "link": {
+    "ellipse": [
+     "2.273",
+     "1.399"
+    ],
+    "angle_margin": "2.8809",
+    "cells": 1024,
+    "homotopy_gap_lower": "0.3024",
+    "link": "L6a4 (standard three ellipses, unequal axes)"
+   },
+   "existence": {
+    "velocity_radius_upper": "1.195739e-07",
+    "self_map_ratio": "2.743280e-03",
+    "center": "756c4767d96eb5fd",
+    "sup_radius_upper": "5.760951e-11"
+   }
+  }
+ },
+ "scope": "Linear statement for the listed orbits only. No statement about other k, unequal masses, KAM twist or Lyapunov stability.",
+ "status": "COMPLETE",
+ "complete": true,
+ "verdict": "PASS",
+ "cross_isa_digest": "0d4df1dd6e17a9e49776d999ef3e0268d9e9e8d44a54d7051070a21136878ffb",
+ "isa": "aarch64",
+ "elapsed_s": 397.1
+}
